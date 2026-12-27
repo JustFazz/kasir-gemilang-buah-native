@@ -18,6 +18,9 @@ class TransactionRepository(private val database: KasirDatabase) {
 
     fun observeTransactions(): Flow<List<TransactionEntity>> = transactions.observeAll()
 
+    fun observeRecentTransactions(limit: Int = 100): Flow<List<TransactionEntity>> =
+        transactions.observeRecent(limit.coerceIn(1, 500))
+
     suspend fun findTransaction(id: String): TransactionEntity? = transactions.findById(id)
 
     suspend fun paymentPartsFor(id: String): List<PaymentAllocationEntity> =
