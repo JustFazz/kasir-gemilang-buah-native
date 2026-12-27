@@ -3,35 +3,24 @@ package id.justfazz.kasir
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.remember
+import id.justfazz.kasir.data.TransactionRepository
+import id.justfazz.kasir.data.local.KasirDatabaseProvider
+import id.justfazz.kasir.ui.TransactionsScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val database = KasirDatabaseProvider.get(applicationContext)
+        val repository = TransactionRepository(database)
+
         setContent {
             MaterialTheme {
-                Surface(modifier = Modifier.fillMaxSize()) {
-                    Column(
-                        modifier = Modifier.fillMaxSize().padding(24.dp),
-                        verticalArrangement = Arrangement.Center,
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        Text("Kasir Gemilang Buah", style = MaterialTheme.typography.headlineSmall)
-                        Text(
-                            "Native foundation • G0",
-                            modifier = Modifier.padding(top = 8.dp),
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-                    }
+                Surface {
+                    val stableRepository = remember { repository }
+                    TransactionsScreen(repository = stableRepository)
                 }
             }
         }
