@@ -72,6 +72,20 @@ class PaymentRulesTest {
     }
 
     @Test
+    fun allocationOverflowIsRejected() {
+        assertThrows(ArithmeticException::class.java) {
+            PaymentRules.validate(
+                Long.MAX_VALUE,
+                PaymentMethods.MIXED,
+                listOf(
+                    PaymentPart(PaymentMethods.CASH, Long.MAX_VALUE),
+                    PaymentPart(PaymentMethods.QRIS_1, 1L)
+                )
+            )
+        }
+    }
+
+    @Test
     fun zeroAmountIsRejected() {
         assertThrows(IllegalArgumentException::class.java) {
             PaymentRules.validate(0L, PaymentMethods.CASH, listOf(PaymentPart(PaymentMethods.CASH, 0L)))
