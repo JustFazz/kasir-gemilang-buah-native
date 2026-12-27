@@ -10,7 +10,7 @@ Native Android successor to the [Kasir Gemilang Buah PWA](https://github.com/Jus
 - Kotlin UI and native printer integration planned.
 
 ## Status
-**G1 local data foundation in progress.** Includes the Android/Gradle skeleton, minimal Compose screen, Room database provider, transaction repository, atomic transaction + sync-outbox writes, schema export configuration, architecture/migration notes, and GitHub Actions. Firebase auth/sync worker, mixed-payment allocation rows, import UI, transaction screens, and printing are not implemented yet.
+**G1 local data foundation in progress.** Includes the Android/Gradle skeleton, minimal Compose screen, Room database provider, transaction repository, normalized payment allocations, atomic transaction + allocations + sync-outbox writes, payment validation tests, schema export configuration, architecture/migration notes, and GitHub Actions. Firebase auth/sync worker, import UI, transaction screens, and printing are not implemented yet.
 
 ## Build
 Requires JDK 17, Android SDK 36, Gradle 8.13.
