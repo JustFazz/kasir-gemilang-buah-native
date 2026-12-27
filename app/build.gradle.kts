@@ -44,4 +44,10 @@ dependencies {
     implementation("com.google.firebase:firebase-database")
     testImplementation("junit:junit:4.13.2")
 }
-kapt { correctErrorTypes = true }
+kapt {
+    correctErrorTypes = true
+    arguments {
+        arg("room.schemaLocation", "$projectDir/schemas")
+        arg("room.incremental", "true")
+    }
+}
