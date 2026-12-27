@@ -35,7 +35,8 @@ object PaymentRules {
         require(parts.all { it.amountRupiah > 0L }) {
             "Each payment allocation must be greater than zero"
         }
-        require(parts.sumOf { it.amountRupiah } == totalRupiah) {
+        val allocationTotal = parts.fold(0L) { sum, part -> Math.addExact(sum, part.amountRupiah) }
+        require(allocationTotal == totalRupiah) {
             "Payment allocations must equal the transaction amount"
         }
         if (paymentMethod == PaymentMethods.MIXED) {
