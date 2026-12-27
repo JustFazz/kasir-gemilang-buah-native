@@ -34,7 +34,7 @@ data class TransactionEntity(
 ) {
     init {
         require(id.isNotBlank()) { "Transaction ID must not be blank" }
-        require(amountRupiah >= 0L) { "Amount cannot be negative" }
+        require(amountRupiah > 0L) { "Amount must be greater than zero" }
         require(paymentMethod in setOf(
             PaymentMethods.CASH, PaymentMethods.QRIS_1, PaymentMethods.QRIS_2,
             PaymentMethods.BANK, PaymentMethods.OUT, PaymentMethods.MIXED
