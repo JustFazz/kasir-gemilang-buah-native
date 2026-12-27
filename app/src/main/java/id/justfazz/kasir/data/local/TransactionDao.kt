@@ -20,6 +20,9 @@ interface TransactionDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(transaction: TransactionEntity)
 
-    @Query("UPDATE transactions SET syncState = :state WHERE id = :id")
-    suspend fun updateSyncState(id: String, state: String)
+    @Query("UPDATE transactions SET syncState = :state, updatedAtEpochMillis = :updatedAt WHERE id = :id")
+    suspend fun updateSyncState(id: String, state: String, updatedAt: Long): Int
+
+    @Query("SELECT * FROM transactions WHERE syncState IN ('PENDING', 'FAILED') ORDER BY updatedAtEpochMillis ASC LIMIT :limit")
+    suspend fun pending(limit: Int = 100): List<TransactionEntity>
 }
